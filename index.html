@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090713"><title>LIFE IA</title>
+<style>
+:root{--bg:#090713;--panel:#151024;--line:#302344;--purple:#a879ff;--pink:#e77ad7;--muted:#aaa1bc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#291344 0,transparent 48%),var(--bg);color:#f7f1ff;font:15px system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:3;background:#0b0815eF;border-bottom:1px solid #281d38;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:850;letter-spacing:.5px;background:linear-gradient(90deg,#c5a2ff,#ee8bd5);color:transparent;background-clip:text}.tag{font-size:10px;color:#c8b7df;border:1px solid #49345f;border-radius:30px;padding:6px 9px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.hero{padding:23px 4px 18px}.hero h1{font-size:29px;line-height:1.12;margin:0 0 9px}.hero p,.muted{color:var(--muted);line-height:1.5}
+.panel{background:linear-gradient(145deg,#1a1229,#100c1b);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0003}
+h2{font-size:18px;margin:0 0 13px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:#c8b9dc}.field input,.field textarea,.field select{width:100%;border:1px solid #453458;background:#0c0915;color:white;border-radius:12px;padding:12px;font:inherit;outline:none}.field textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(100deg,#8958dc,#c45fbd);color:white;font-weight:750;font-size:14px;cursor:pointer}.secondary{background:#241a34;border:1px solid #4a365f}.danger{background:#3a1b31}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.char{background:#100c1c;border:1px solid #39284d;border-radius:15px;padding:13px;min-width:0}.avatar{height:92px;border-radius:12px;background:radial-gradient(circle,#573b78,#171024 70%);display:grid;place-items:center;font-size:38px;margin-bottom:9px}.char b{display:block}.char small{color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;justify-content:space-around;background:#0d0918f5;border-top:1px solid #302344;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#b9adc9;padding:8px 10px;font-size:12px}nav button.active{color:#e2b5ff;background:#241734}
+section.page{display:none}section.page.active{display:block}
+#chatlog{height:260px;overflow:auto;background:#0b0813;border:1px solid #352746;border-radius:14px;padding:12px;margin:12px 0}
+.msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;line-height:1.4;background:#241a34}.msg.me{margin-left:auto;background:#563b79}
+.chatrow{display:flex;gap:8px}.chatrow input{min-width:0;flex:1;background:#0c0915;border:1px solid #453458;color:white;border-radius:12px;padding:12px}
+#camera{width:100%;max-height:380px;object-fit:cover;border-radius:14px;background:#05040a;border:1px solid #49345f}
+.note{font-size:12px;color:#9f94af;line-height:1.5}.empty{text-align:center;padding:20px;color:var(--muted)}
+footer{text-align:center;color:#766b86;font-size:11px;padding:22px}
+</style></head>
+<body>
+<header><div class="logo">✦ LIFE IA</div><span class="tag">BETA · DEMONSTRAÇÃO</span></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h1>Seu universo de personagens começa aqui.</h1><p>Crie personagens, personalize suas histórias e converse com eles.</p></div>
+ <div class="panel"><h2>✦ Seus personagens</h2><div id="homechars" class="cards"><div class="empty">Você ainda não criou personagens.</div></div></div>
+ <div class="panel"><h2>Como funciona</h2><p class="muted">Monte a aparência e a personalidade de um personagem. Depois, selecione-o na aba Chat para iniciar uma conversa demonstrativa.</p></div>
+</section>
+<section id="create" class="page">
+ <div class="hero"><h1>Criar personagem</h1><p>Defina a identidade do seu personagem.</p></div>
+ <div class="panel">
+  <div class="field"><label>Nome do personagem</label><input id="name" placeholder="Ex.: Akira"></div>
+  <div class="field"><label>Estilo / aparência</label><input id="look" placeholder="Ex.: cabelo prateado, olhos violetas"></div>
+  <div class="field"><label>Personalidade</label><input id="personality" placeholder="Ex.: gentil, engraçada e corajosa"></div>
+  <div class="field"><label>História / primeiro contexto</label><textarea id="story" placeholder="Conte um pouco sobre esse personagem..."></textarea></div>
+  <button id="save">＋ Salvar personagem</button>
+ </div>
+ <p class="note">Nesta versão inicial, os personagens ficam salvos neste navegador e neste aparelho.</p>
+</section>
+<section id="chat" class="page">
+ <div class="hero"><h1>Chat</h1><p>Escolha um personagem e envie uma mensagem.</p></div>
+ <div class="panel"><div class="field"><label>Personagem</label><select id="chatselect"><option value="">Selecione um personagem</option></select></div>
+ <div id="chatlog"><div class="empty">Suas conversas aparecerão aqui.</div></div>
+ <div class="chatrow"><input id="message" placeholder="Escreva uma mensagem..." autocomplete="off"><button id="send">Enviar</button></div></div>
+ <p class="note">Demonstração: as respostas são simuladas. Para conversar com uma IA real, será necessário conectar um serviço de IA e configurar uma chave/API com segurança.</p>
+</section>
+<section id="holo" class="page">
+ <div class="hero"><h1>Holograma</h1><p>Prévia da câmera para experimentar a área holográfica.</p></div>
+ <div class="panel"><video id="camera" autoplay playsinline muted></video><div class="actions" style="margin-top:12px"><button id="startcam">Ativar câmera</button><button id="stopcam" class="secondary">Desligar</button></div><p id="camstatus" class="note">A câmera exige permissão e uma origem segura: HTTPS ou localhost. Abrir o arquivo diretamente pelo ZArchiver (content://) pode bloquear esse recurso.</p></div>
+ <div class="panel"><h2>Personagem selecionado</h2><div id="holoname" class="muted">Selecione ou crie um personagem.</div><p class="note">Esta prévia ainda não é um holograma 3D real. A renderização 3D e a integração com IA precisam ser desenvolvidas separadamente.</p></div>
+</section>
+<footer>Criado por Roberto Triana · LIFE IA</footer>
+</main>
+<nav>
+ <button class="active" data-page="home">⌂<br>Início</button><button data-page="create">＋<br>Criar</button><button data-page="chat">▤<br>Chat</button><button data-page="holo">✧<br>Holograma</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let characters=JSON.parse(localStorage.getItem('lifeia_characters')||'[]'),stream=null;
+function saveAll(){localStorage.setItem('lifeia_characters',JSON.stringify(characters));render()}
+function render(){
+ const card=c=>`<div class="char"><div class="avatar">✧</div><b>${esc(c.name)}</b><small>${esc(c.look||'Personagem original')}</small></div>`;
+ $('homechars').innerHTML=characters.length?characters.map(card).join(''):'<div class="empty">Você ainda não criou personagens.</div>';
+ const old=$('chatselect').value;
+ $('chatselect').innerHTML='<option value="">Selecione um personagem</option>'+characters.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ if(characters[old])$('chatselect').value=old;
+ updateHolo();
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateHolo(){const c=characters[+$('chatselect').value];$('holoname').textContent=c?c.name+' — '+(c.look||'Personagem original'):'Selecione ou crie um personagem.'}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));}));
+$('save').onclick=()=>{let name=$('name').value.trim();if(!name){alert('Digite o nome do personagem.');return}characters.push({name,look:$('look').value.trim(),personality:$('personality').value.trim(),story:$('story').value.trim()});saveAll();['name','look','personality','story'].forEach(id=>$(id).value='');alert('Personagem salvo!')};
+$('chatselect').onchange=()=>{updateHolo();$('chatlog').innerHTML='<div class="empty">Conversa iniciada. Envie uma mensagem!</div>'};
+function send(){let txt=$('message').value.trim(),c=characters[+$('chatselect').value];if(!c){alert('Escolha um personagem primeiro.');return}if(!txt)return;const log=$('chatlog');if(log.querySelector('.empty'))log.innerHTML='';log.innerHTML+=`<div class="msg me">${esc(txt)}</div>`;$('message').value='';const reply=c.personality?`Oi! Sou ${c.name}. ${c.personality}. Vamos conversar sobre isso!`:`Oi! Sou ${c.name}. Que bom conversar com você!`;setTimeout(()=>{log.innerHTML+=`<div class="msg">${esc(reply)}<br><small style="opacity:.6">Resposta demonstrativa</small></div>`;log.scrollTop=log.scrollHeight},450);log.scrollTop=log.scrollHeight}
+$('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('startcam').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Este endereço não permite acesso à câmera. Use HTTPS ou localhost.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('camera').srcObject=stream;$('camstatus').textContent='Câmera ativada. Você pode desligá-la quando quiser.'}catch(e){$('camstatus').textContent='Não foi possível abrir a câmera: '+e.message+' Verifique a permissão e use HTTPS ou localhost.'}};
+$('stopcam').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('camstatus').textContent='Câmera desligada.'};
+render();
+</script></body></html>
